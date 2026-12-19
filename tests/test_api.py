@@ -1,7 +1,9 @@
-from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from app.main import app
 
-app = FastAPI()
+client = TestClient(app)
 
-@app.get("/health")
-def health_check():
-    return {"status": "ok"}
+def test_health_endpoint():
+    res = client.get("/health")
+    assert res.status_code == 200
+    assert res.json() == {"status": "ok"}
